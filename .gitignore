@@ -4,3 +4,9 @@ dist
 .env.local
 *.log
 .DS_Store
+
+# data lokal API serverless
+.data
+
+.vercel
+.env*

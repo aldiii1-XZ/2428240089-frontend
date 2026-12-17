@@ -2,7 +2,8 @@ import axios from 'axios';
 
 // Alamat API diambil dari .env (VITE_API_URL), bukan ditulis langsung di kode.
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  // Produksi: /api (serverless di domain yang sama). Lokal: dari .env.
+  baseURL: import.meta.env.VITE_API_URL || '/api',
 });
 
 // Setiap request otomatis membawa token yang tersimpan setelah login.
