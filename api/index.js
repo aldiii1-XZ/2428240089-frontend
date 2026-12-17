@@ -202,7 +202,7 @@ r.get('/dapur/:id', jalankan(async (req, res) => {
   res.json(dapur);
 }));
 
-r.post('/dapur', wajibLogin, jalankan(async (req, res) => {
+r.post('/dapur', wajibLogin, wajibAdmin, jalankan(async (req, res) => {
   const detail = periksaDapur(req.body);
   if (detail.length) return gagal(res, 'Data dapur belum valid.', detail);
 
@@ -226,7 +226,7 @@ r.post('/dapur', wajibLogin, jalankan(async (req, res) => {
   res.status(201).json(dapur);
 }));
 
-r.put('/dapur/:id', wajibLogin, jalankan(async (req, res) => {
+r.put('/dapur/:id', wajibLogin, wajibAdmin, jalankan(async (req, res) => {
   const detail = periksaDapur(req.body);
   if (detail.length) return gagal(res, 'Data dapur belum valid.', detail);
 
